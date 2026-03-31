@@ -1,0 +1,42 @@
+# ==============================================================================
+# Phase 2: Agent OS Layer (Hermes) Profiles
+# Defines four isolated agent profiles with distinct sandboxed toolsets.
+# ==============================================================================
+
+profiles:
+  coder:
+    description: "Executes code generation and modification tasks within sandboxed Git worktrees."
+    capabilities:
+      - read_file
+      - write_file
+      - git_commit
+    sandbox_level: "high"
+    default_model: "Qwen3.5-397B-A17B"
+
+  reviewer:
+    description: "Evaluates PRs, executes Pytest suites within sandboxed Docker nodes, and conditionally merges."
+    capabilities:
+      - read_file
+      - pytest_run
+      - git_merge
+    sandbox_level: "maximum"
+    isolation_layer: "docker"
+
+  researcher:
+    description: "Scans documentation and explores complex query context using external or local MCP tools."
+    capabilities:
+      - web_search
+      - db_read_only
+    sandbox_level: "medium"
+
+  orchestrator:
+    description: "Manager node that receives initial prompts, synthesizes task graphs, and delegates to other profiles."
+    capabilities:
+      - delegate_task
+      - manage_worktrees
+      - view_system_logs
+    sandbox_level: "administrative"
+    subagents:
+      - coder
+      - reviewer
+      - researcher

@@ -1,0 +1,19 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment
+.env
+.venv/
+venv/
+ENV/
+
+# System Files
+.DS_Store
+
+# Dark Factory Specific
+models/
+flash-moe/
+.worktrees/
+logs/traces/

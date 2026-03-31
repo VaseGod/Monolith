@@ -1,0 +1,19 @@
+# Core Hermes / MCP
+fastapi
+uvicorn
+pydantic
+requests
+
+# DSPy Router
+rank_bm25
+sentence-transformers
+numpy
+
+# Reviewer Agent / Testing
+pytest
+pytest-cov
+flake8
+bandit
+
+# Tracing
+# opentraces.ai
